@@ -1,0 +1,353 @@
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { 
+  ExternalLink, Mail, Instagram, MessageCircle, 
+  Download, ChevronRight, Palette, Video, 
+  Share2, Camera, Monitor, PenTool, Zap, 
+  Maximize2, X, Briefcase, Award, QrCode,
+  Layout, Smartphone, Megaphone
+} from 'lucide-react';
+
+// --- DATA FROM YOUR PPT ---
+const PORTFOLIO_DATA = {
+  name: "Salsa Noor Defina",
+  about: "Fresh Graduate of SMK Negeri 1 Purwokerto majoring in Digital Business. I am a creative professional specializing in Content Creation, Graphic Design, and Social Media Marketing. I am passionate about building brand identities and engaging digital audiences through visual storytelling.",
+  experiences: [
+    {
+      company: "PT Kombas Digital International",
+      role: "Social Media Marketing Internship",
+      period: "January 2025 - March 2025",
+      tasks: ["Live Streaming Talent", "Content Creator", "Video Editor for TikTok/Reels"]
+    },
+    {
+      company: "Bahari Jaya Printing",
+      role: "Graphic Designer",
+      period: "April 2026 - July 2026", // As per your specific request
+      tasks: ["Banner Design", "Business Card Design", "Digital Printing Layouts"]
+    }
+  ],
+  skills: [
+    { name: "Canva", icon: Palette },
+    { name: "CapCut", icon: Video },
+    { name: "Graphic Design", icon: PenTool },
+    { name: "Video Editing", icon: Monitor },
+    { name: "Content Creation", icon: Camera },
+    { name: "Social Media Marketing", icon: Megaphone },
+    { name: "Live Streaming", icon: Zap },
+    { name: "AI Tools", icon: Smartphone },
+    { name: "Copywriting", icon: Layout }
+  ],
+  projects: [
+    { id: 1, title: 'Educational Content', category: 'Content', description: 'Digital Marketing tutorial series created for social platforms.', img: 'assets/edu-content.jpg' },
+    { id: 2, title: 'Promotional Content', category: 'Marketing', description: 'Promotional videos for Shopee and TikTok campaigns.', img: 'assets/promo-content.jpg' },
+    { id: 3, title: 'Branding Identity', category: 'Design', description: 'Logo and visual identity for Bahari Jaya Printing.', img: 'assets/branding.jpg' },
+    { id: 4, title: 'Social Media Design', category: 'Design', description: 'Curated Instagram feed and story layouts.', img: 'assets/social-design.jpg' },
+    { id: 5, title: 'Invitation Design', category: 'Design', description: 'Modern digital and print invitation layouts.', img: 'assets/invitation.jpg' },
+    { id: 6, title: 'Video Editing', category: 'Video', description: 'Cinematic video edits and high-retention transitions.', img: 'assets/video-edit.jpg' }
+  ]
+};
+
+// --- COMPONENTS ---
+
+const GlassCard = ({ children, className = "" }) => (
+  <div className={`bg-white/40 backdrop-blur-xl border border-white/50 rounded-[2rem] shadow-xl shadow-black/5 ${className}`}>
+    {children}
+  </div>
+);
+
+const SectionHeading = ({ title, subtitle }) => (
+  <div className="mb-16">
+    <motion.span 
+      initial={{ opacity: 0, x: -20 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      className="text-[#B71C1C] font-bold tracking-[0.3em] text-xs uppercase mb-3 block"
+    >
+      {subtitle}
+    </motion.span>
+    <motion.h2 
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      className="text-4xl md:text-5xl font-bold tracking-tight text-black"
+    >
+      {title}
+    </motion.h2>
+  </div>
+);
+
+export default function SalsaPortfolio() {
+  const [selectedProject, setSelectedProject] = useState(null);
+  const [filter, setFilter] = useState('All');
+
+  const filteredProjects = filter === 'All' 
+    ? PORTFOLIO_DATA.projects 
+    : PORTFOLIO_DATA.projects.filter(p => p.category === filter);
+
+  return (
+    <div className="bg-[#FAFAFA] text-black font-sans selection:bg-[#B71C1C] selection:text-white overflow-x-hidden">
+      
+      {/* 1. HERO SECTION */}
+      <nav className="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-gray-100 px-6 py-4">
+        <div className="max-w-7xl mx-auto flex justify-between items-center">
+          <span className="text-xl font-black tracking-tighter italic">SALSA<span className="text-[#B71C1C]">.</span></span>
+          <div className="hidden md:flex gap-8 text-xs font-bold uppercase tracking-widest text-gray-500">
+            <a href="#about" className="hover:text-[#B71C1C] transition-colors">About</a>
+            <a href="#portfolio" className="hover:text-[#B71C1C] transition-colors">Portfolio</a>
+            <a href="#contact" className="hover:text-[#B71C1C] transition-colors">Contact</a>
+          </div>
+        </div>
+      </nav>
+
+      <section className="min-h-screen flex flex-col items-center justify-center pt-20 px-6 relative">
+        <motion.div 
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8 }}
+          className="relative mb-10"
+        >
+          <div className="w-48 h-48 md:w-56 md:h-56 rounded-full overflow-hidden border-8 border-white shadow-2xl relative z-10">
+            {/* REPLACE WITH YOUR PHOTO FROM PPT */}
+            <img src="assets/profile.jpg" alt={PORTFOLIO_DATA.name} className="w-full h-full object-cover" />
+          </div>
+          <div className="absolute -bottom-2 -right-2 w-16 h-16 bg-[#B71C1C] rounded-full z-20 flex items-center justify-center text-white shadow-xl">
+            <Zap size={24} fill="currentColor" />
+          </div>
+        </motion.div>
+
+        <motion.h1 
+          className="text-6xl md:text-8xl font-black tracking-tighter text-center mb-6"
+          initial={{ y: 30, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+        >
+          {PORTFOLIO_DATA.name.split(' ')[0]}<br/>
+          <span className="text-[#B71C1C]">{PORTFOLIO_DATA.name.split(' ').slice(1).join(' ')}</span>
+        </motion.h1>
+
+        <p className="text-gray-500 text-lg md:text-xl font-light tracking-wide mb-12 text-center max-w-2xl">
+          Content Creator • Graphic Designer • Video Editor
+        </p>
+
+        <div className="flex flex-wrap justify-center gap-4">
+          <a href="#portfolio" className="px-10 py-4 bg-black text-white rounded-full font-bold hover:bg-[#B71C1C] transition-all transform hover:-translate-y-1 shadow-xl">
+            View Portfolio
+          </a>
+          <button className="px-10 py-4 bg-white border border-gray-200 text-black rounded-full font-bold hover:border-black transition-all">
+            Download CV
+          </button>
+        </div>
+      </section>
+
+      {/* 2. ABOUT ME */}
+      <section id="about" className="py-32 px-6 max-w-7xl mx-auto">
+        <div className="grid md:grid-cols-2 gap-20 items-center">
+          <div className="relative">
+            <div className="aspect-square bg-[#B71C1C] rounded-[3rem] rotate-3 absolute inset-0 opacity-10"></div>
+            <GlassCard className="aspect-square p-8 relative z-10 flex flex-col justify-center">
+              <h3 className="text-6xl font-black text-[#B71C1C] mb-4">01.</h3>
+              <p className="text-2xl font-medium leading-relaxed">{PORTFOLIO_DATA.about}</p>
+            </GlassCard>
+          </div>
+          <div>
+            <SectionHeading title="Fresh Perspective, Digital Excellence" subtitle="About Me" />
+            <p className="text-gray-600 mb-8 leading-loose">
+              With a foundation in Digital Business, I bridge the gap between creative design and strategic marketing. My work focuses on high-impact visual content that drives engagement.
+            </p>
+            <div className="grid grid-cols-2 gap-4">
+              <div className="p-6 bg-white border border-gray-100 rounded-2xl">
+                <span className="block text-3xl font-bold text-black">100%</span>
+                <span className="text-gray-400 text-sm uppercase font-bold tracking-widest">Commitment</span>
+              </div>
+              <div className="p-6 bg-white border border-gray-100 rounded-2xl">
+                <span className="block text-3xl font-bold text-black">Creative</span>
+                <span className="text-gray-400 text-sm uppercase font-bold tracking-widest">Mindset</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. SKILLS */}
+      <section className="py-32 px-6 bg-black text-white rounded-[4rem] mx-4">
+        <div className="max-w-7xl mx-auto text-center mb-20">
+          <SectionHeading title="Technical Arsenal" subtitle="Skills" />
+        </div>
+        <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+          {PORTFOLIO_DATA.skills.map((skill, i) => (
+            <motion.div 
+              key={i}
+              whileHover={{ scale: 1.05, backgroundColor: '#B71C1C' }}
+              className="p-8 border border-white/10 rounded-3xl flex flex-col items-center gap-4 transition-colors group"
+            >
+              <skill.icon size={32} className="group-hover:text-white text-[#B71C1C]" />
+              <span className="font-bold text-sm uppercase tracking-tighter">{skill.name}</span>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* 4. EXPERIENCE */}
+      <section className="py-32 px-6 max-w-5xl mx-auto">
+        <SectionHeading title="Professional Journey" subtitle="Experience" />
+        <div className="space-y-12">
+          {PORTFOLIO_DATA.experiences.map((exp, i) => (
+            <div key={i} className="flex gap-8 group">
+              <div className="hidden md:flex flex-col items-center">
+                <div className="w-4 h-4 rounded-full bg-[#B71C1C] shadow-[0_0_15px_#B71C1C]"></div>
+                <div className="w-0.5 h-full bg-gray-100 group-last:hidden"></div>
+              </div>
+              <GlassCard className="p-10 w-full hover:border-[#B71C1C] transition-colors">
+                <span className="text-[#B71C1C] font-mono text-sm mb-2 block">{exp.period}</span>
+                <h3 className="text-2xl font-bold mb-1">{exp.company}</h3>
+                <p className="text-gray-400 font-medium mb-6 uppercase tracking-widest text-xs">{exp.role}</p>
+                <div className="flex flex-wrap gap-2">
+                  {exp.tasks.map((task, j) => (
+                    <span key={j} className="px-4 py-1.5 bg-gray-50 text-gray-600 rounded-full text-xs font-bold">{task}</span>
+                  ))}
+                </div>
+              </GlassCard>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 5. PORTFOLIO */}
+      <section id="portfolio" className="py-32 px-6 bg-gray-50">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+            <SectionHeading title="Selected Works" subtitle="Portfolio" />
+            <div className="flex gap-2 overflow-x-auto pb-4 w-full md:w-auto">
+              {['All', 'Design', 'Content', 'Video', 'Marketing'].map(cat => (
+                <button 
+                  key={cat}
+                  onClick={() => setFilter(cat)}
+                  className={`px-6 py-2 rounded-full text-xs font-black uppercase tracking-widest transition-all ${filter === cat ? 'bg-[#B71C1C] text-white shadow-lg shadow-[#B71C1C]/30' : 'bg-white text-gray-400 hover:text-black'}`}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <AnimatePresence mode='popLayout'>
+              {filteredProjects.map(project => (
+                <motion.div 
+                  layout
+                  key={project.id}
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.9 }}
+                  onClick={() => setSelectedProject(project)}
+                  className="group relative cursor-pointer aspect-[4/5] rounded-[2.5rem] overflow-hidden"
+                >
+                  <img src={project.img} alt={project.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+                  <div className="absolute bottom-0 p-8 text-white">
+                    <span className="text-[#B71C1C] font-bold text-xs uppercase tracking-[0.2em] mb-2 block">{project.category}</span>
+                    <h3 className="text-2xl font-bold">{project.title}</h3>
+                  </div>
+                </motion.div>
+              ))}
+            </AnimatePresence>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. CERTIFICATES GALLERY */}
+      <section className="py-32 px-6 max-w-7xl mx-auto text-center">
+        <SectionHeading title="Qualifications" subtitle="Certificates" />
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+           {/* Add your certificate image paths here */}
+           {[1,2,3,4].map(i => (
+             <motion.div whileHover={{ scale: 1.02 }} key={i} className="rounded-2xl overflow-hidden shadow-lg border border-gray-100">
+               <img src={`assets/cert-${i}.jpg`} alt="Certificate" className="w-full grayscale hover:grayscale-0 transition-all duration-500 cursor-zoom-in" />
+             </motion.div>
+           ))}
+        </div>
+      </section>
+
+      {/* 7. QR CODE */}
+      <section className="py-32 px-6 flex flex-col items-center justify-center">
+        <GlassCard className="p-16 max-w-md w-full text-center border-2 border-[#B71C1C]/10">
+          <div className="bg-white p-4 rounded-[2rem] shadow-2xl inline-block mb-8 border border-gray-50">
+            <QrCode size={200} strokeWidth={1.5} className="text-[#B71C1C]" />
+          </div>
+          <h3 className="text-2xl font-bold mb-4 italic tracking-tight text-black">Complete Portfolio</h3>
+          <p className="text-gray-500 mb-8 text-sm uppercase tracking-widest font-bold">Scan to view complete drive files</p>
+          <a 
+            href="https://drive.google.com/drive/folders/1xNTjwYIEy-mnzoX_YKtvTSgP5bNtsmOr" 
+            target="_blank" 
+            className="inline-flex items-center gap-3 text-[#B71C1C] font-black uppercase text-xs tracking-[0.2em] hover:gap-5 transition-all"
+          >
+            Access Google Drive <ChevronRight size={16} />
+          </a>
+        </GlassCard>
+      </section>
+
+      {/* 8. CONTACT */}
+      <section id="contact" className="py-32 px-6 bg-white border-t border-gray-100">
+        <div className="max-w-7xl mx-auto flex flex-col items-center">
+          <SectionHeading title="Let's Work Together" subtitle="Get In Touch" />
+          <div className="flex flex-wrap justify-center gap-12 mt-10">
+            <a href="https://wa.me/yourphonenumber" className="flex flex-col items-center group">
+              <div className="w-20 h-20 bg-gray-50 rounded-[2rem] flex items-center justify-center group-hover:bg-[#B71C1C] group-hover:text-white transition-all shadow-sm">
+                <MessageCircle size={30} />
+              </div>
+              <span className="mt-4 font-bold text-[10px] uppercase tracking-[0.3em] text-gray-400">WhatsApp</span>
+            </a>
+            <a href="https://instagram.com/salsadefina" className="flex flex-col items-center group">
+              <div className="w-20 h-20 bg-gray-50 rounded-[2rem] flex items-center justify-center group-hover:bg-[#B71C1C] group-hover:text-white transition-all shadow-sm">
+                <Instagram size={30} />
+              </div>
+              <span className="mt-4 font-bold text-[10px] uppercase tracking-[0.3em] text-gray-400">Instagram</span>
+            </a>
+            <a href="mailto:salsanoordefina@gmail.com" className="flex flex-col items-center group">
+              <div className="w-20 h-20 bg-gray-50 rounded-[2rem] flex items-center justify-center group-hover:bg-[#B71C1C] group-hover:text-white transition-all shadow-sm">
+                <Mail size={30} />
+              </div>
+              <span className="mt-4 font-bold text-[10px] uppercase tracking-[0.3em] text-gray-400">Email</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <footer className="py-12 border-t border-gray-100 text-center">
+        <p className="text-gray-400 text-xs font-bold uppercase tracking-[0.4em]">
+          © {new Date().getFullYear()} {PORTFOLIO_DATA.name} • Designed for Excellence
+        </p>
+      </footer>
+
+      {/* PORTFOLIO MODAL */}
+      <AnimatePresence>
+        {selectedProject && (
+          <motion.div 
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/95 backdrop-blur-md"
+            onClick={() => setSelectedProject(null)}
+          >
+            <motion.div 
+              initial={{ scale: 0.9, y: 50 }} animate={{ scale: 1, y: 0 }}
+              className="max-w-5xl w-full bg-white rounded-[3rem] overflow-hidden flex flex-col md:flex-row shadow-2xl"
+              onClick={e => e.stopPropagation()}
+            >
+              <div className="md:w-3/5 bg-gray-100">
+                <img src={selectedProject.img} alt={selectedProject.title} className="w-full h-full object-cover" />
+              </div>
+              <div className="md:w-2/5 p-12 flex flex-col justify-center">
+                <button onClick={() => setSelectedProject(null)} className="absolute top-8 right-8 text-black hover:text-[#B71C1C] transition-colors">
+                  <X size={32} />
+                </button>
+                <span className="text-[#B71C1C] font-bold text-xs uppercase tracking-widest mb-4 block">{selectedProject.category}</span>
+                <h3 className="text-4xl font-bold mb-6 tracking-tight">{selectedProject.title}</h3>
+                <p className="text-gray-500 leading-loose mb-10">{selectedProject.description}</p>
+                <button className="py-4 bg-black text-white rounded-full font-bold uppercase tracking-widest text-xs hover:bg-[#B71C1C] transition-colors">
+                  View Full Project
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+    </div>
+  );
+}
